@@ -1,0 +1,19 @@
+function gaussjordan(A, B)
+C = [A, B];
+n = size(C,1);
+for k = 1:n        
+    for i = 1:n  
+        if i == k      %row k is unchanged
+            continue;
+        else
+            C(i, :)= C(i, :) - C(i, k)*C(k, :)/C(k, k);
+        end
+        %C(i, k) = 0;  %eliminate xk in other row
+    end
+end
+roots = zeros(n, 1);
+for q= 1:n
+    roots(q) = C(q, n+1)/C(q,q);
+end
+disp(roots)
+end
