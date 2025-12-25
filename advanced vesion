@@ -1,0 +1,22 @@
+function gaussjordan(A, B)
+C = [A, B];
+n = size(C,1);
+for k = 1:n
+    [a,b] = max(abs(C(k:n,k))); %find the max value in each column ( not overlap row)
+    b = b + k - 1; %Convert the order of the submatrix to the order of the supermatrix.
+    C([k b],:)=C([b k], :);
+    for i = 1:n  
+        if i == k      %row k is unchanged
+            continue;
+        else
+            C(i, :)= C(i, :) - C(i, k)*C(k, :)/C(k, k);
+        end
+        %C(i, k) = 0;  %eliminate xk in other row
+    end
+end
+roots = zeros(n, 1);
+for q= 1:n
+    roots(q) = C(q, n+1)/C(q,q);
+end
+disp(roots)
+end
